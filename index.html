@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoBaitZone - Heuristic Phishing URL Detector</title>
+  <meta name="description" content="A premium, database-free phishing URL detector utilizing advanced local structural and lexical heuristics to evaluate risk in real-time.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons for clean design -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="shield-alert" style="width: 28px; height: 28px;"></i>
+        </div>
+        <h1>NoBaitZone</h1>
+      </div>
+      <p class="tagline">Analyze URLs for phishing patterns instantly using local structural heuristics and zero databases.</p>
+      <div class="disclaimer-pill">
+        <i data-lucide="info" style="width: 14px; height: 14px;"></i>
+        <span>Runs 100% locally in your browser. No data is sent to external servers.</span>
+      </div>
+    </header>
+
+    <!-- Search/Analysis Input -->
+    <section class="glass-panel search-panel">
+      <form id="analysisForm" class="search-form">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="urlInput" 
+            class="url-input" 
+            placeholder="Enter or paste a URL to analyze (e.g., netflix.verification-secure.xyz/login)..." 
+            required
+            autocomplete="off"
+          >
+          <div class="input-icon">
+            <i data-lucide="link" style="width: 20px; height: 20px;"></i>
+          </div>
+        </div>
+        <button type="submit" id="analyzeBtn" class="analyze-button">
+          <span class="button-text">Analyze URL</span>
+          <div class="spinner"></div>
+          <i data-lucide="shield-check" class="button-text" style="width: 18px; height: 18px;"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- Analysis Results Dashboard -->
+    <section id="resultsDashboard" class="dashboard-grid">
+      <!-- Top Row: Gauge and Summary -->
+      <div class="results-row">
+        <!-- Gauge Card -->
+        <div class="glass-panel gauge-card">
+          <div class="gauge-wrapper">
+            <svg class="gauge-svg" viewBox="0 0 200 200">
+              <circle class="gauge-bg" cx="100" cy="100" r="90"></circle>
+              <circle id="gaugeFill" class="gauge-fill" cx="100" cy="100" r="90"></circle>
+            </svg>
+            <div class="gauge-text-container">
+              <div class="gauge-score">
+                <span id="scoreNumber">0</span><span class="gauge-percent">%</span>
+              </div>
+              <div class="gauge-label">Risk Score</div>
+            </div>
+          </div>
+          <div id="verdictBadge" class="verdict-badge state-safe">Legitimate</div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="glass-panel details-card">
+          <div class="details-header">
+            <h3 class="details-title">Analysis Verdict</h3>
+            <div id="analyzedUrl" class="analyzed-url-text">https://example.com</div>
+          </div>
+          <div class="details-body">
+            <div class="stat-row">
+              <span class="stat-label">Domain Name</span>
+              <span id="domainValue" class="stat-value">example.com</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Safety Rating</span>
+              <span id="ratingValue" class="stat-value">Excellent</span>
+            </div>
+            <p id="verdictExplanation" class="verdict-explanation">
+              No anomalies found. The URL appears to be structured normally and matches no phishing patterns.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heuristics Checklist -->
+      <div class="glass-panel heuristics-card">
+        <div class="heuristics-header">
+          <h3 class="section-title">Heuristics Audit Report</h3>
+          <div class="filters-wrapper">
+            <button class="filter-btn active" data-filter="all">All Rules</button>
+            <button class="filter-btn" data-filter="failed">Warnings/Fails</button>
+            <button class="filter-btn" data-filter="passed">Passed</button>
+          </div>
+        </div>
+        <div id="heuristicsList" class="heuristics-list">
+          <!-- Dynamically filled with checks -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: History & Guide -->
+    <div class="bottom-grid">
+      <!-- Recent Scans -->
+      <section class="glass-panel history-card">
+        <div class="history-header">
+          <h3 class="section-title">Recent Scans</h3>
+          <button id="clearHistoryBtn" class="clear-btn">
+            <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+            Clear History
+          </button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="history-empty">No recent scans. Your history will appear here.</div>
+        </div>
+      </section>
+
+      <!-- Heuristics Guide -->
+      <section class="glass-panel guide-card">
+        <h3 class="section-title" style="margin-bottom: 0.75rem;">How Heuristics Work</h3>
+        <p>NoBaitZone uses lexical, domain structure, and network protocol heuristics to analyze a URL's safety profile without calling external databases or using machine learning models.</p>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <div class="guide-icon"><i data-lucide="shield-check" style="width: 16px; height: 16px;"></i></div>
+            <h4 class="guide-title">Security Settings</h4>
+            <div class="guide-text">Checks for HTTPS protocol encryption, certificates, and port integrity.</div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon"><i data-lucide="layers" style="width: 16px; height: 16px;"></i></div>
+            <h4 class="guide-title">Domain Integrity</h4>
+            <div class="guide-text">Inspects subdomain count, dots, and hyphens indicating spoofing attempts.</div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon"><i data-lucide="user-x" style="width: 16px; height: 16px;"></i></div>
+            <h4 class="guide-title">Brand Impersonation</h4>
+            <div class="guide-text">Detects brand typosquatting (edit-distance checks) and unauthorized domain usage.</div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon"><i data-lucide="file-warning" style="width: 16px; height: 16px;"></i></div>
+            <h4 class="guide-title">Lexical Semantics</h4>
+            <div class="guide-text">Flags suspicious keywords in paths and abnormal character encoding densities.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 NoBaitZone Phishing Detector. Developed client-side for private, instant checks. | <a href="#" id="disclaimerLink">Disclaimer</a></p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
